@@ -32,3 +32,11 @@ as the `version` query parameter.
 | POST, PUT, DELETE | `/finance/budgets` and record paths |
 | GET, POST | `/finance/csv` |
 | GET, POST, PUT, DELETE | `/finance/accounts`, `/finance/categories` and record paths |
+
+## Inventory
+
+Product CRUD is available at `/inventory/products`. Categories, suppliers
+and warehouses have their own directory routes. `POST /inventory/movements`
+records a receipt, issue, transfer, adjustment or count. `GET /inventory/stock/{id}`
+returns warehouse balances and history. `GET /inventory/report` summarizes
+stock and reorder point by SKU.

@@ -20,3 +20,11 @@ accounts. Reversal posts a linked entry with inverse account effects.
 Payment records reconcile an existing posted entry and do not add another
 ledger entry. Their sum cannot exceed the journal amount. Budget reports
 compare posted spending against the configured monthly limit.
+
+## Inventory
+
+Products have workspace-unique, case-insensitive SKUs. Each movement
+represents both sides of a stock transfer. A database trigger rejects
+movements that would make source inventory negative. Count reconciliation
+uses the latest movement sequence at the selected warehouse. Adjustments
+and counts require Manager or Admin. Stock cards retain movement history.

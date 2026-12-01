@@ -67,6 +67,15 @@ export function seed(c: ApiContext, id: string) {
       (workspace_id,id,memo,amount_minor,source_id,destination_id,category_id,department_id,accounting_date,state,posted_at)
       VALUES (?,'sample-income','Sample income',2500000,NULL,'bank','sales','operations',date('now'),'posted',unixepoch()),
              (?,'sample-expense','Sample expense',300000,'bank',NULL,'supplies','operations',date('now'),'posted',unixepoch())`, id,id),
+    write(c, "INSERT INTO v4_inventory_categories(workspace_id,id,name) VALUES(?,'peripherals','Peripherals')", id),
+    write(c, "INSERT INTO v4_inventory_suppliers(workspace_id,id,name) VALUES(?,'sample-supplier','Sample supplier')", id),
+    write(c, "INSERT INTO v4_inventory_warehouses(workspace_id,id,name) VALUES(?,'central','Central'),(?,'branch','Branch')", id,id),
+    write(c, `INSERT INTO v4_inventory_products(workspace_id,id,name,sku,category_id,supplier_id,reorder_point)
+      VALUES (?,'keyboard','Keyboard','KB-100','peripherals','sample-supplier',5),
+             (?,'mouse','Mouse','MS-100','peripherals','sample-supplier',5)`,id,id),
+    write(c, `INSERT INTO v4_inventory_movements(workspace_id,id,product_id,kind,to_id,quantity,reason)
+      VALUES (?,?,'keyboard','receipt','central',12,'Opening stock'),(?,?,'mouse','receipt','central',3,'Opening stock')`,
+      id,crypto.randomUUID(),id,crypto.randomUUID()),
     write(c, 'INSERT INTO v4_notifications(workspace_id,id,message_key) VALUES(?,?,?)', id, 'welcome', 'welcome'),
   ]
 }

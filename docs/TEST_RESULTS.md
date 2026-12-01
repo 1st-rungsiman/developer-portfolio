@@ -26,3 +26,10 @@ CSV rollback. Browser automation created a draft using the Staff role.
 - Vitest: 5 passed.
 - Playwright: 5 passed.
 - Local D1: `0002_finance.sql` and `0003_finance_payments.sql` applied.
+
+## Phase 3
+
+- Vitest: 5 passed.
+- Playwright: 7 passed, including duplicate SKU, atomic competing transfers,
+  stale stock count rejection, reset, and a browser receipt.
+- Local D1: `0004_inventory.sql` applied.

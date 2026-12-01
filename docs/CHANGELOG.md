@@ -7,3 +7,5 @@
 - Preserved the public portfolio and legacy demo routes.
 - Added the financial dashboard, accounts and categories, budgets, payment
   records, transaction workflow, transfers, reversals and CSV exchange.
+- Added inventory masters, stock movement journal, stock count, stock cards,
+  reorder alerts and inventory reporting.

@@ -7,7 +7,7 @@
 | Shared navigation, forms, data tables and Thai/English base strings | Implemented, foundation tests added |
 | Bulk actions and CSV | Pending |
 | Financial management | Implemented and tested locally |
-| Inventory management | Pending |
+| Inventory management | Implemented and tested locally |
 | Approvals | Pending |
 | Service desk | Pending |
 | API management and OpenAPI | Pending |
