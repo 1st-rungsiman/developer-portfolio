@@ -1,10 +1,16 @@
 {
   "name": "developer-portfolio",
-  "main": "worker.js",
-  "compatibility_date": "2026-11-30",
+  "main": "server/index.ts",
+  "compatibility_date": "2025-11-30",
   "assets": {
-    "directory": "./public",
-    "binding": "ASSETS"
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "html_handling": "none",
+    "run_worker_first": [
+      "/api/*",
+      "/suite",
+      "/suite/*"
+    ]
   },
   "d1_databases": [
     {
@@ -12,5 +18,13 @@
       "database_name": "developer-portfolio-db",
       "database_id": "b9ea5baa-7662-4f91-9542-edf4b97b85e9"
     }
-  ]
+  ],
+  "build": {
+    "command": "if [ ! -x node_modules/.bin/vite ]; then npm ci; fi && npm run build"
+  },
+  "triggers": {
+    "crons": [
+      "*/15 * * * *"
+    ]
+  }
 }

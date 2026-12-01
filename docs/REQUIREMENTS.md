@@ -1,0 +1,17 @@
+# Requirements
+
+| Area | Status |
+| --- | --- |
+| Portfolio and existing case studies | Implemented, regression test added |
+| V4 isolated session, roles, directory, master data, audit, notifications | Implemented, foundation tests added |
+| Shared navigation, forms, data tables and Thai/English base strings | Implemented, foundation tests added |
+| Bulk actions and CSV | Pending |
+| Financial management | Pending |
+| Inventory management | Pending |
+| Approvals | Pending |
+| Service desk | Pending |
+| API management and OpenAPI | Pending |
+| Final QA, accessibility, social preview and deployment | Pending |
+
+See [implementation status](IMPLEMENTATION_STATUS.md) and
+[test results](TEST_RESULTS.md) for verified scope.
