@@ -1,6 +1,6 @@
 import { expect,test } from '@playwright/test'
 
-test('workflow snapshots, sequential stages and parallel approvals enforce actor and version',async({request,baseURL})=>{
+test('workflow snapshots, sequential stages and parallel approvals enforce actor and version', { tag: '@api' },async({request,baseURL})=>{
   const session=await request.post('/api/v1/session',{headers:{origin:baseURL!}})
   const {data:{csrf}}=await session.json()
   const headers={origin:baseURL!,'X-CSRF-Token':csrf,cookie:session.headers()['set-cookie'].split(';')[0]}

@@ -10,7 +10,9 @@
     "dev": "wrangler dev --local",
     "deploy:check": "wrangler deploy --dry-run",
     "test": "vitest run",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "test:smoke": "node scripts/smoke.mjs",
+    "test:integration": "playwright test --grep @api"
   },
   "repository": {
     "type": "git",
@@ -26,6 +28,7 @@
   "homepage": "https://github.com/1st-rungsiman/developer-portfolio#readme",
   "dependencies": {
     "@hookform/resolvers": "7.0.10",
+    "@radix-ui/react-slot": "1.5.0",
     "@tanstack/react-query": "5.108.4",
     "@tanstack/react-table": "8.21.3",
     "class-variance-authority": "0.7.1",
@@ -44,6 +47,7 @@
     "zod": "4.6.7"
   },
   "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
     "@cloudflare/workers-types": "5.20261129.1",
     "@eslint/js": "10.0.1",
     "@playwright/test": "1.65.1",

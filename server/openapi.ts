@@ -84,13 +84,22 @@ add('/session','post','Open or resume demo session',{access:'Public'})
 add('/session','get','Read current demo session')
 add('/session/role','put','Select sandbox role',{body:body.role})
 add('/session/reset','post','Reset the current workspace',{access:'Admin'})
+add('/profile','get','Read the active demo profile')
 add('/notifications','get','List notifications')
 add('/notifications/{id}','put','Mark notification read')
 add('/audit','get','Read workspace audit',{access:managers})
 for(const route of ['departments','master-data','finance/accounts','finance/categories','inventory/categories','inventory/suppliers','inventory/warehouses']){
   crud('/'+route,route,body.name,body.nameVersion)
+  add('/'+route+'/export.csv','get','Export directory records',{csv:true})
+  add('/'+route+'/bulk-delete','post','Delete versioned records in one operation',{
+    body:object({records:{type:'array',items:object({id:str,version:integer})}}),access:'Admin',
+  })
 }
 crud('/members','members',body.member,body.memberVersion)
+add('/members/export.csv','get','Export members',{csv:true})
+add('/members/bulk-delete','post','Delete versioned members in one operation',{
+  body:object({records:{type:'array',items:object({id:str,version:integer})}}),access:'Admin',
+})
 crud('/finance/transactions','transactions',body.transaction,withVersion(body.transaction),writers)
 add('/finance/transactions','get','Search and filter the financial journal',{query:['q','state','page','sort']})
 for(const action of ['submit','approve','post','reverse']){

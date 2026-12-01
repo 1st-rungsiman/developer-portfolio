@@ -12,7 +12,7 @@ async function bootstrap(request: APIRequestContext) {
   return { origin, cookie, 'X-CSRF-Token': data.csrf }
 }
 
-test('workspace CRUD, optimistic concurrency, isolation and RBAC', async ({ playwright }) => {
+test('workspace CRUD, optimistic concurrency, isolation and RBAC', { tag: '@api' }, async ({ playwright }) => {
   const owner = await playwright.request.newContext({ baseURL: origin })
   const outsider = await playwright.request.newContext({ baseURL: origin })
   try {

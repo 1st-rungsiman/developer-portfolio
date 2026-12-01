@@ -1,6 +1,6 @@
 import { expect,test } from '@playwright/test'
 
-test('inventory isolates unique SKUs and prevents concurrent over-issue',async({request,baseURL})=>{
+test('inventory isolates unique SKUs and prevents concurrent over-issue', { tag: '@api' },async({request,baseURL})=>{
   const session=await request.post('/api/v1/session',{headers:{origin:baseURL!}})
   const {data:{csrf}}=await session.json()
   const headers={origin:baseURL!,'X-CSRF-Token':csrf,cookie:session.headers()['set-cookie'].split(';')[0]}

@@ -57,3 +57,23 @@ CSV rollback. Browser automation created a draft using the Staff role.
   unapproved target or payload, correlated retry, duplicate retry rejection,
   reporting, OpenAPI availability, and a browser playground run.
 - Local D1: `0007_integrations.sql` applied.
+
+## Phase 7 release candidate
+
+| Gate | Evidence |
+| --- | --- |
+| TypeScript and ESLint | Passed |
+| Vitest | 8 passed across four test files |
+| Workerd and D1 integration | 10 passed |
+| Chromium browser tests | 8 passed |
+| Responsive and accessibility | Seven Suite routes; 390, 820 and 1440 px; scoped axe WCAG checks |
+| Database migrations | 0001–0007 applied locally; legacy data preservation verified |
+| Vite build and Wrangler dry-run | Passed |
+| Production dependency audit | Zero reported vulnerabilities |
+| Production smoke script rehearsal | Passed against the local Worker |
+| Existing production health | `/api/health` returned HTTP 200 and connected D1 |
+| V4 production health | `/api/v1/health` returned HTTP 404 before release |
+| Production migration and deploy | Blocked. Wrangler reported an unauthenticated session |
+
+The bundler reported non-fatal module directive and chunk size warnings.
+The scoped axe checks do not replace manual assistive technology testing.

@@ -18,3 +18,10 @@ API Management dispatches through a fixed registry of in-process handlers.
 It accepts no user URL, hostname, custom header, or credential. Run records
 store only validated JSON and generated response values. Retries use the same
 workspace-scoped registry, and audit logs omit raw input, cookies and headers.
+
+The Suite HTML includes a same-origin Content Security Policy. API responses
+disable caching and framing. Structured mutation and error events record
+status, duration and request ID without logging submitted data. The
+production dependency audit reported zero advisories at release-candidate
+verification. The legacy API remains a documented compatibility surface,
+with independent session and retention semantics.

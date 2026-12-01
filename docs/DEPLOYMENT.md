@@ -17,3 +17,16 @@ existing `developer-portfolio-db` binding. Phase 1 migration is additive.
 
 If deployment fails after an additive migration, roll back the Worker
 version. Preserve the new tables for diagnosis and a subsequent deployment.
+
+## Production account access
+
+Authenticate Wrangler with the production account before running any remote
+migration. Record approval and the exact reviewed SHA. Verify the account's
+Workers plan and D1 usage before release. The branch uses Workers, its static
+assets, Cron and the existing D1 binding. No paid service is provisioned by
+the release.
+
+After GitHub checks pass and the D1 migration succeeds, use the protected
+main-branch merge to trigger Cloudflare's existing build and deploy. Run
+`SMOKE_ORIGIN=https://developer-portfolio.rungsiman-work.workers.dev npm run test:smoke`
+after the new Worker is active.

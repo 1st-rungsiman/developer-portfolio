@@ -1,6 +1,6 @@
 import { expect,test } from '@playwright/test'
 
-test('service desk enforces assignment, resolution history and internal notes',async({request,baseURL})=>{
+test('service desk enforces assignment, resolution history and internal notes', { tag: '@api' },async({request,baseURL})=>{
   const session=await request.post('/api/v1/session',{headers:{origin:baseURL!}})
   const {data:{csrf}}=await session.json()
   const headers={origin:baseURL!,'X-CSRF-Token':csrf,cookie:session.headers()['set-cookie'].split(';')[0]}

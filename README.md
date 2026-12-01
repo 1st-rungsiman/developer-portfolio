@@ -23,9 +23,10 @@ needed for the local server. Use `http://localhost:8787/suite` for the demo.
 npm run typecheck
 npm run lint
 npm test
+npm run test:integration
 npm run build
 npx playwright install chromium
-npm run test:e2e
+npm run test:e2e -- --grep-invert @api
 npm run deploy:check
 ```
 

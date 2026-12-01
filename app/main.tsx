@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { lazy, Suspense, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import { BrowserRouter, Link, NavLink, Navigate, Route, Routes, useLocation, useNavigate, useParams } from 'react-router-dom'
 import { QueryClient, QueryClientProvider, useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
@@ -7,17 +7,18 @@ import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { z } from 'zod'
 import { useTranslation } from 'react-i18next'
-import { Bell, Menu } from 'lucide-react'
+import { Bell, CircleUserRound, Menu } from 'lucide-react'
 import { api } from './api'
 import type { Role, Session } from './api'
 import { Button } from './ui'
-import { Finance } from './finance'
-import { Integrations } from './integrations'
-import { Desk } from './desk'
-import { Approvals } from './approvals'
-import { Inventory } from './inventory'
 import './i18n'
 import './style.css'
+
+const Finance = lazy(() => import('./finance').then(module => ({ default: module.Finance })))
+const Inventory = lazy(() => import('./inventory').then(module => ({ default: module.Inventory })))
+const Approvals = lazy(() => import('./approvals').then(module => ({ default: module.Approvals })))
+const Desk = lazy(() => import('./desk').then(module => ({ default: module.Desk })))
+const Integrations = lazy(() => import('./integrations').then(module => ({ default: module.Integrations })))
 
 const groups = ['departments', 'members', 'master-data'] as const
 const roles = ['admin','manager','staff','viewer'] as const
@@ -65,6 +66,7 @@ function App() {
           onChange={e => mutation.mutate({ path: 'session/role', role: e.target.value as Role })}>
           {roles.map(role => <option key={role} value={role}>{t(role)}</option>)}</select></label>
         <Link to="/notifications" aria-label={t('notifications')}><Bell size={19} /></Link>
+        <Link to="/profile" aria-label={t('profile')}><CircleUserRound size={20} /></Link>
         <Button variant="outline" onClick={() => void i18n.changeLanguage(i18n.language === 'th' ? 'en' : 'th')}>TH / EN</Button>
       </div>
     </header>
@@ -82,7 +84,7 @@ function App() {
         <h1 className="mb-6 text-3xl font-semibold tracking-tight">{t(section)}</h1>
         {mutation.error && <Failure error={mutation.error} />}
         {status && <p role="status" className="mb-3 text-green-800">{t(status)}</p>}
-        <Routes>
+        <Suspense fallback={<p role="status">{t('loading')}</p>}><Routes>
           <Route index element={<><Dashboard />{session.role === 'admin' && <Button variant="outline" className="mt-6"
             disabled={mutation.isPending} onClick={() => { if (window.confirm(t('confirmReset'))) mutation.mutate({ path: 'session/reset' }) }}>
             {t('reset')}</Button>}</>} />
@@ -103,10 +105,11 @@ function App() {
           <Route path="approvals/*" element={<Approvals session={session} />} />
           <Route path="desk/*" element={<Desk session={session} />} />
           <Route path="integrations/*" element={<Integrations session={session} />} />
+          <Route path="profile" element={<Profile session={session} />} />
           <Route path="notifications" element={<Notifications session={session} />} />
           <Route path="audit" element={session.role === 'admin' || session.role === 'manager' ? <Audit /> : <Navigate to="/" replace />} />
           <Route path="*" element={<p>{t('not_found')}</p>} />
-        </Routes>
+        </Routes></Suspense>
       </main>
     </div>
   </div>
@@ -140,15 +143,30 @@ function Records({ group, session }: { group: Group; session: Session }) {
   const [search, setSearch] = useState('')
   const [page, setPage] = useState(1)
   const [sort, setSort] = useState('asc')
+  const [selected, setSelected] = useState<Record<string,Row>>({})
   const query = useQuery({ queryKey: [group,page,search,sort], queryFn: () =>
     api<Row[]>(group + '?' + new URLSearchParams({ page: String(page), q: search, sort })) })
   const remove = useMutation({
     mutationFn: (row: Row) => api(group + '/' + row.id + '?version=' + row.version, 'DELETE', session.csrf),
     onSuccess: () => client.invalidateQueries({ queryKey: [group] }),
   })
+  const bulk = useMutation({
+    mutationFn: () => api(group + '/bulk-delete','POST',session.csrf,
+      { records:Object.values(selected).map(({id,version})=>({id,version})) }),
+    onSuccess: async () => { setSelected({}); await client.invalidateQueries({ queryKey: [group] }) },
+  })
   const table = useReactTable({
     data: query.data?.data ?? [],
     columns: [
+      ...(session.role === 'admin' ? [column.display({id:'select',header:t('select_record'),cell:({row})=>
+        <input type="checkbox" aria-label={t('select_record')+' '+row.original.name}
+          checked={Boolean(selected[row.original.id])} onChange={event=>{
+            const next={...selected}
+            if(event.target.checked)next[row.original.id]=row.original
+            else delete next[row.original.id]
+            setSelected(next)
+          }} disabled={!selected[row.original.id] && Object.keys(selected).length>=20} />,
+      })] : []),
       column.accessor('name', { header: () => <button onClick={() => { setSort(sort === 'asc' ? 'desc' : 'asc'); setPage(1) }}>{t('name')} {sort === 'asc' ? '↑' : '↓'}</button> }),
       ...(group === 'members' ? [column.accessor('role', { header: t('role'), cell: info => t(info.getValue() ?? 'none') })] : []),
       column.display({ id: 'actions', header: t('actions'), cell: ({ row }) => <div className="flex gap-3">
@@ -163,13 +181,21 @@ function Records({ group, session }: { group: Group; session: Session }) {
   })
   return <div className="space-y-4">
     <div className="flex flex-wrap items-center justify-between gap-3">
-      <input type="search" aria-label={t('search')} placeholder={t('search')} value={search} onChange={e => { setSearch(e.target.value); setPage(1) }} />
-      {session.role === 'admin' && <Link className="rounded-md bg-slate-900 px-4 py-2 text-white" to="new">{t('create')}</Link>}
+      <input type="search" aria-label={t('search')} placeholder={t('search')} maxLength={100} value={search} onChange={e => { setSearch(e.target.value); setPage(1) }} />
+      <div className="flex flex-wrap gap-2">
+        <a className="rounded-md border border-slate-300 bg-white px-3 py-2 text-sm" href={'/api/v1/'+group+'/export.csv'}>{t('export_csv')}</a>
+        {session.role === 'admin' && <>
+          {Object.keys(selected).length>0 && <Button variant="outline" disabled={bulk.isPending} onClick={()=>{
+            if(window.confirm(t('confirm_bulk_delete')))bulk.mutate()
+          }}>{t('bulk-delete')} ({Object.keys(selected).length})</Button>}
+          <Link className="rounded-md bg-slate-900 px-4 py-2 text-white" to="new">{t('create')}</Link>
+        </>}
+      </div>
     </div>
     {query.isPending && <p role="status">{t('loading')}</p>}
     {query.error && <Failure error={query.error} retry={() => void query.refetch()} />}
-    {remove.error && <Failure error={remove.error} />}
-    {remove.isSuccess && <p role="status">{t('saved')}</p>}
+    {(remove.error || bulk.error) && <Failure error={(remove.error || bulk.error)!} />}
+    {(remove.isSuccess || bulk.isSuccess) && <p role="status">{t('saved')}</p>}
     {query.data && <div className="overflow-x-auto rounded-lg border border-slate-200 bg-white">
       <table className="w-full"><thead>{table.getHeaderGroups().map(header => <tr key={header.id}>{header.headers.map(h =>
         <th key={h.id} scope="col">{flexRender(h.column.columnDef.header,h.getContext())}</th>)}</tr>)}</thead>
@@ -231,6 +257,23 @@ function RecordForm({ group, session, row }: { group: Group; session: Session; r
     {save.error && <Failure error={save.error} />}
     <Button disabled={save.isPending || (group === 'members' && !departments.data)}>{t('save')}</Button>
   </form>
+}
+
+function Profile({ session }: { session: Session }) {
+  const { t, i18n } = useTranslation()
+  const query = useQuery({ queryKey: ['profile',session.role], queryFn: () =>
+    api<{ name: string | null; department: string | null; role: Role; expires_at: number }>('profile') })
+  if (query.error) return <Failure error={query.error} />
+  const profile = query.data?.data
+  if (!profile) return <p role="status">{t('loading')}</p>
+  return <section className="max-w-xl space-y-3 rounded-lg border border-slate-200 bg-white p-5">
+    <h2 className="text-xl font-semibold">{profile.name ?? t(profile.role)}</h2>
+    <dl className="grid grid-cols-2 gap-3">
+      <dt>{t('role')}</dt><dd>{t(profile.role)}</dd>
+      <dt>{t('department_id')}</dt><dd>{profile.department ?? t('none')}</dd>
+      <dt>{t('session_expires_at')}</dt><dd>{new Date(profile.expires_at*1000).toLocaleString(i18n.language)}</dd>
+    </dl>
+  </section>
 }
 
 function Notifications({ session }: { session: Session }) {

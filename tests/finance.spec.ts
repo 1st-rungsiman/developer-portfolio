@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test'
 
-test('finance posts and reverses ledger entries atomically', async ({request,baseURL}) => {
+test('finance posts and reverses ledger entries atomically', { tag: '@api' }, async ({request,baseURL}) => {
   const session = await request.post('/api/v1/session',{headers:{origin:baseURL!}})
   expect(session.status()).toBe(201)
   const {data:{csrf}} = await session.json()
@@ -42,7 +42,7 @@ test('finance posts and reverses ledger entries atomically', async ({request,bas
   expect(await balance()).toBe(opening)
 })
 
-test('finance CSV import rejects invalid batches without partial writes', async ({ request, baseURL }) => {
+test('finance CSV import rejects invalid batches without partial writes', { tag: '@api' }, async ({ request, baseURL }) => {
   const session = await request.post('/api/v1/session',{headers:{origin:baseURL!}})
   const {data:{csrf}} = await session.json()
   const headers = {origin:baseURL!,'X-CSRF-Token':csrf,cookie:session.headers()['set-cookie'].split(';')[0]}

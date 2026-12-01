@@ -14,7 +14,7 @@ are in `demo_records`, created lazily by the Worker.
 | 4 Approvals | Implemented and tested locally |
 | 5 Service desk | Implemented and tested locally |
 | 6 API management | Implemented and tested locally |
-| 7 QA and release | Pending |
+| 7 QA and release | Local QA verified; production release blocked on Cloudflare authorization |
 
 V4 uses additive migrations and separate tables. Release requires a passing
 PR, any required approvals, Cloudflare migration and deployment verification.

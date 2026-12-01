@@ -8,17 +8,25 @@ import { approvals } from './approvals'
 import { desk } from './desk'
 import { integrations } from './integrations'
 import { openapi } from './openapi'
+import { csvCell } from './csv'
 import legacy from '../worker.js'
 import { audit, authenticate, createSession, error, input, ok, permit, roles, sameOrigin, seed } from './session'
 import type { Env } from './session'
 
 const api = new Hono<Env>().basePath('/api/v1')
 api.use('*', async (c, next) => {
+  const start = performance.now()
   c.set('requestId', crypto.randomUUID())
   c.header('Cache-Control', 'no-store')
   c.header('X-Content-Type-Options', 'nosniff')
+  c.header('X-Frame-Options', 'DENY')
+  c.header('Referrer-Policy', 'same-origin')
   c.header('X-Request-Id', c.get('requestId'))
   await next()
+  if (c.req.method !== 'GET' || c.res.status >= 400) {
+    console.info(JSON.stringify({ event: 'api_request', id: c.get('requestId'), method: c.req.method,
+      status: c.res.status, durationMs: Math.round(performance.now() - start) }))
+  }
 })
 api.onError((e, c) => {
   console.error(JSON.stringify({ event: 'api_error', id: c.get('requestId'), type: e.name }))
@@ -35,11 +43,21 @@ api.post('/session', createSession)
 const workspace = new Hono<Env>()
 workspace.use('*', authenticate)
 workspace.get('/session', c => ok(c, c.get('session')))
+workspace.get('/profile', async c => {
+  const { id } = c.get('session')
+  const row = await c.env.DB.prepare(`SELECT w.role,w.expires_at,m.name,d.name AS department
+    FROM v4_workspaces w LEFT JOIN v4_members m ON m.workspace_id=w.id AND m.id=w.role
+    LEFT JOIN v4_departments d ON d.workspace_id=w.id AND d.id=m.department_id WHERE w.id=?`).bind(id).first()
+  return row ? ok(c,row) : error(c,404,'not_found')
+})
 workspace.put('/session/role', async c => {
   const result = await input(c, z.object({ role: roles }).strict())
   if (result.response) return result.response
   const session = c.get('session')
-  await c.env.DB.prepare('UPDATE v4_workspaces SET role=? WHERE id=?').bind(result.data.role, session.id).run()
+  await c.env.DB.batch([
+    c.env.DB.prepare('UPDATE v4_workspaces SET role=? WHERE id=?').bind(result.data.role, session.id),
+    audit(c,'switch_role','demo',result.data.role),
+  ])
   return ok(c, { ...session, role: result.data.role })
 })
 workspace.post('/session/reset', permit('admin'), async c => {
@@ -99,6 +117,30 @@ for (const { route, table } of groups) {
       c.env.DB.prepare(`SELECT COUNT(*) AS total FROM ${table} ${where}`).bind(...filter),
     ])
     return c.json({ data: rows.results, pagination: { page, pageSize, total: (total.results[0] as { total: number }).total }, requestId: c.get('requestId') })
+  })
+  workspace.get(path + '/export.csv', async c => {
+    const rows = await c.env.DB.prepare(`SELECT ${fields} FROM ${table} WHERE workspace_id=? ORDER BY name,id LIMIT 100`)
+      .bind(c.get('session').id).all<Record<string, string | number | null>>()
+    const keys = fields.split(',')
+    const csv = [fields, ...rows.results.map(row => keys.map(key => csvCell(row[key])).join(','))].join('\r\n')
+    return c.text(csv, 200, {
+      'Content-Type': 'text/csv; charset=utf-8',
+      'Content-Disposition': `attachment; filename="${route.replaceAll('/','-')}.csv"`,
+    })
+  })
+  workspace.post(path + '/bulk-delete', permit('admin'), async c => {
+    const result = await input(c, z.object({
+      records: z.array(z.object({ id: name, version: z.number().int().positive() }).strict()).min(1).max(20),
+    }).strict())
+    if (result.response) return result.response
+    const { records } = result.data
+    if (new Set(records.map(record => record.id)).size !== records.length) return error(c, 400, 'invalid_input')
+    const workspaceId = c.get('session').id
+    return mutate(c, c.env.DB.prepare(`WITH selected AS (
+      SELECT json_extract(value,'$.id') id, json_extract(value,'$.version') version FROM json_each(?)
+    ) DELETE FROM ${table} WHERE workspace_id=? AND id IN (SELECT id FROM selected)
+      AND (SELECT COUNT(*) FROM ${table} row JOIN selected s ON s.id=row.id AND s.version=row.version WHERE row.workspace_id=?)=?`)
+      .bind(JSON.stringify(records),workspaceId,workspaceId,records.length), 'bulk-delete', route, records.map(record => record.id).join(','))
   })
   workspace.get(path + '/:id', async c => {
     const row = await c.env.DB.prepare(`SELECT ${fields} FROM ${table} WHERE workspace_id=? AND id=?`)
@@ -161,11 +203,16 @@ workspace.route('/', integrations)
 api.route('/', workspace)
 
 export default {
-  fetch(request: Request, env: Env['Bindings'], ctx: ExecutionContext) {
+  async fetch(request: Request, env: Env['Bindings'], ctx: ExecutionContext) {
     const url = new URL(request.url)
     if (url.pathname.startsWith('/api/v1/')) return api.fetch(request,env,ctx)
     if (url.pathname === '/suite' || url.pathname.startsWith('/suite/')) {
-      return env.ASSETS.fetch(new Request(new URL('/enterprise.html', url), request))
+      const asset = await env.ASSETS.fetch(new Request(new URL('/enterprise.html', url), request))
+      const headers = new Headers(asset.headers)
+      headers.set('Content-Security-Policy', "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; object-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'")
+      headers.set('X-Content-Type-Options', 'nosniff')
+      headers.set('Referrer-Policy', 'same-origin')
+      return new Response(asset.body,{status:asset.status,headers})
     }
     if (url.pathname === '/') return env.ASSETS.fetch(new Request(new URL('/index.html', url), request))
     return legacy.fetch(request,env)

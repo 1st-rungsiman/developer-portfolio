@@ -70,8 +70,8 @@ function FinanceReport() {
     <section className="rounded-lg border border-slate-200 bg-white p-4">
       <h2 className="mb-3 text-lg font-semibold">{t('monthly_finance')}</h2>
       {data.months.length ? <>
-        <div className="h-64" aria-hidden="true"><ResponsiveContainer>
-          <BarChart data={data.months.map(row => ({ ...row, income:row.income_minor/100, expense:row.expense_minor/100 }))}>
+        <div className="h-64 overflow-hidden" aria-hidden="true"><ResponsiveContainer>
+          <BarChart accessibilityLayer={false} data={data.months.map(row => ({ ...row, income:row.income_minor/100, expense:row.expense_minor/100 }))}>
             <CartesianGrid strokeDasharray="3 3" /><XAxis dataKey="period" /><YAxis /><Tooltip />
             <Bar dataKey="income" name={t('income')} fill="#1d4ed8" /><Bar dataKey="expense" name={t('expense')} fill="#64748b" />
           </BarChart>

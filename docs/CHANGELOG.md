@@ -15,3 +15,7 @@
   and resolution history, internal notes, knowledge base and SLA metrics.
 - Added registered internal API endpoints, request playground, webhook
   simulation, correlated logs and retries, reporting and OpenAPI.
+- Added directory bulk operations, CSV export, lazy module loading, Suite CSP,
+  production smoke tooling and a 1200 × 630 PNG social preview.
+- Extended CI with separate API integration, browser accessibility and
+  production Worker packaging checks.
