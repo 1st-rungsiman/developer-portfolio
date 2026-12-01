@@ -41,3 +41,11 @@ CSV rollback. Browser automation created a draft using the Staff role.
   version snapshots, self and duplicate approval rejection, delegation,
   return and resubmit, cancellation and a browser submission.
 - Local D1: `0005_approvals.sql` applied.
+
+## Phase 5
+
+- Vitest: 6 passed, including the nine-case priority matrix.
+- Playwright: 11 passed, including assignment validation, mandatory root
+  cause and resolution, reopen history, internal-note access, ticket creation,
+  and Kanban navigation.
+- Local D1: `0006_service_desk.sql` applied in fresh test databases.

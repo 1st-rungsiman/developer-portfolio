@@ -50,3 +50,11 @@ Action paths are `submit`, `approve`, `reject`, `return` and `cancel`.
 A returned request can be submitted again. Manage request types via
 `/approvals/types`, delegations via `/approvals/delegations`, and SLA
 reporting via `/approvals/report`.
+
+## Service desk
+
+`/desk/tickets` supports a searchable, filtered and paginated queue.
+Ticket actions are `start`, `resolve`, `close`, and `reopen`.
+Assignments and comments have separate endpoints. `/desk/articles`
+supports searchable knowledge base CRUD. `/desk/policies` exposes the
+per-priority resolution time targets, and `/desk/report` summarizes outcomes.

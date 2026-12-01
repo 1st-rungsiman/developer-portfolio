@@ -26,11 +26,11 @@ export function Approvals({session}:{session:Session}) {
   const {t}=useTranslation()
   return <div className="space-y-5">
     <nav aria-label={t('approvals')} className="flex flex-wrap gap-4 border-b border-slate-200 pb-3 text-sm">
-      <Link to="requests">{t('all_requests')}</Link><Link to="requests?view=mine">{t('my_requests')}</Link>
-      {session.role!=='viewer'&&<Link to="requests?view=inbox">{t('my_approvals')}</Link>}
-      <Link to="types">{t('request_types')}</Link>
-      {session.role!=='viewer'&&<Link to="delegations">{t('approval-delegations')}</Link>}
-      {['admin','manager'].includes(session.role)&&<Link to="sla">{t('sla_report')}</Link>}
+      <Link to="/approvals/requests">{t('all_requests')}</Link><Link to="/approvals/requests?view=mine">{t('my_requests')}</Link>
+      {session.role!=='viewer'&&<Link to="/approvals/requests?view=inbox">{t('my_approvals')}</Link>}
+      <Link to="/approvals/types">{t('request_types')}</Link>
+      {session.role!=='viewer'&&<Link to="/approvals/delegations">{t('approval-delegations')}</Link>}
+      {['admin','manager'].includes(session.role)&&<Link to="/approvals/sla">{t('sla_report')}</Link>}
     </nav>
     <Routes>
       <Route index element={<RequestList session={session}/>} />

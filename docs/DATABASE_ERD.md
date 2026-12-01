@@ -54,3 +54,13 @@ stateDiagram-v2
     Submitted --> Cancelled: cancel
     Returned --> Cancelled: cancel
 ```
+
+```mermaid
+erDiagram
+    V4_WORKSPACES ||--o{ V4_DESK_SLA : configures
+    V4_WORKSPACES ||--o{ V4_DESK_TICKETS : owns
+    V4_MEMBERS o|--o{ V4_DESK_TICKETS : handles
+    V4_DESK_TICKETS ||--o{ V4_DESK_COMMENTS : contains
+    V4_DESK_TICKETS ||--o{ V4_DESK_HISTORY : records
+    V4_WORKSPACES ||--o{ V4_DESK_ARTICLES : owns
+```

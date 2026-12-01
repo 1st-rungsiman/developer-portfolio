@@ -41,7 +41,7 @@ export async function createSession(c: ApiContext) {
   const existing = await readSession(c)
   if (existing) return ok(c, existing)
   const ip = c.req.header('CF-Connecting-IP') ?? 'local'
-  if (!await rate(c, await digest(ip), 10)) return error(c, 429, 'rate_limited')
+  if (!await rate(c, await digest(ip), 20)) return error(c, 429, 'rate_limited')
   const token = crypto.randomUUID() + '-' + crypto.randomUUID()
   const session: Session = { id: crypto.randomUUID(), csrf: crypto.randomUUID(), role: 'admin' }
   await c.env.DB.batch([
@@ -82,6 +82,12 @@ export function seed(c: ApiContext, id: string) {
              (?,'purchase',1,100000,2,'admin',24)`, id,id,id),
     write(c, `INSERT INTO v4_approval_requests(workspace_id,id,type_id,title,description,amount_minor,requester)
       VALUES (?,'sample-purchase','purchase','Office supplies','Purchase supplies for the operations team',125000,'staff')`, id),
+    write(c, `INSERT INTO v4_desk_sla(workspace_id,priority,resolution_hours)
+      VALUES (?,1,4),(?,2,8),(?,3,24),(?,4,72)`,id,id,id,id),
+    write(c, `INSERT INTO v4_desk_tickets(workspace_id,id,title,description,kind,impact,urgency,requester,due_at)
+      VALUES (?,'sample-incident','Branch printer offline','The operations team cannot print order receipts','incident',3,3,'staff',unixepoch()+14400),
+             (?,'sample-bug','Invoice total display','The dashboard rounds the displayed total incorrectly','bug',2,2,'staff',unixepoch()+86400)`, id,id),
+    write(c, "INSERT INTO v4_desk_articles(workspace_id,id,title,body) VALUES(?,'printer','Check branch printer connectivity','Verify the power indicator, network cable and print queue. Record the results on the incident ticket.')", id),
     write(c, 'INSERT INTO v4_notifications(workspace_id,id,message_key) VALUES(?,?,?)', id, 'welcome', 'welcome'),
   ]
 }

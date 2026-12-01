@@ -25,8 +25,8 @@ export function Inventory({ session, directories }: {session:Session; directorie
   const {t}=useTranslation()
   return <div className="space-y-5">
     <nav aria-label={t('inventory')} className="flex flex-wrap gap-4 border-b border-slate-200 pb-3 text-sm">
-      <Link to=".">{t('inventory_report')}</Link><Link to="products">{t('products')}</Link>
-      {Object.keys(directories).map(key=><Link key={key} to={key}>{t(key)}</Link>)}
+      <Link to="/inventory">{t('inventory_report')}</Link><Link to="/inventory/products">{t('products')}</Link>
+      {Object.keys(directories).map(key=><Link key={key} to={'/inventory/'+key}>{t(key)}</Link>)}
     </nav>
     <Routes>
       <Route index element={<InventoryReport />} />

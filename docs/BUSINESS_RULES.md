@@ -38,3 +38,12 @@ finish. A request owner cannot approve their own request. One acting role can
 decide at most once per submission, including delegated decisions. Returning
 a request allows edits and resubmission, which takes a new snapshot. SLA time
 starts as each task activates.
+
+## Service desk
+
+Impact and urgency combine to determine priority from P1 to P4. The SLA
+clock starts when a ticket opens or reopens. Incidents and bugs require
+root cause and resolution text. Service requests require resolution text.
+Resolution history survives reopening. Internal notes are visible to
+managers and the assigned team member role. Ticket and article deletion
+uses soft deletion.

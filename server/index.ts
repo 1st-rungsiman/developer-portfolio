@@ -5,6 +5,7 @@ import { workspaces } from './schema'
 import { finance } from './finance'
 import { inventory } from './inventory'
 import { approvals } from './approvals'
+import { desk } from './desk'
 import legacy from '../worker.js'
 import { audit, authenticate, createSession, error, input, ok, permit, roles, sameOrigin, seed } from './session'
 import type { Env } from './session'
@@ -40,7 +41,7 @@ workspace.put('/session/role', async c => {
 })
 workspace.post('/session/reset', permit('admin'), async c => {
   const { id } = c.get('session')
-  const tables = ['v4_approval_requests','v4_approval_types','v4_approval_delegations','v4_inventory_movements','v4_inventory_products','v4_inventory_categories','v4_inventory_suppliers','v4_inventory_warehouses','v4_finance_payments','v4_finance_transactions','v4_finance_budgets','v4_finance_accounts','v4_finance_categories','v4_members','v4_departments','v4_master_data','v4_notifications','v4_audit']
+  const tables = ['v4_desk_tickets','v4_desk_articles','v4_desk_sla','v4_approval_requests','v4_approval_types','v4_approval_delegations','v4_inventory_movements','v4_inventory_products','v4_inventory_categories','v4_inventory_suppliers','v4_inventory_warehouses','v4_finance_payments','v4_finance_transactions','v4_finance_budgets','v4_finance_accounts','v4_finance_categories','v4_members','v4_departments','v4_master_data','v4_notifications','v4_audit']
   await c.env.DB.batch([
     ...tables.map(table => c.env.DB.prepare(`DELETE FROM ${table} WHERE workspace_id=?`).bind(id)),
     ...seed(c, id),
@@ -152,6 +153,7 @@ async function mutate(c: Parameters<typeof ok>[0], statement: D1PreparedStatemen
 workspace.route('/', finance)
 workspace.route('/', inventory)
 workspace.route('/', approvals)
+workspace.route('/', desk)
 api.route('/', workspace)
 
 export default {

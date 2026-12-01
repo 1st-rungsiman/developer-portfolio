@@ -41,11 +41,11 @@ export function Finance({ session, accounts, categories }: { session: Session; a
   const { t } = useTranslation()
   return <div className="space-y-5">
     <nav aria-label={t('finance')} className="flex flex-wrap gap-4 border-b border-slate-200 pb-3 text-sm">
-      <Link to=".">{t('dashboard')}</Link>
-      <Link to="transactions">{t('transactions')}</Link>
-      <Link to="accounts">{t('accounts')}</Link>
-      <Link to="categories">{t('categories')}</Link>
-      <Link to="budgets">{t('budgets')}</Link>
+      <Link to="/finance">{t('dashboard')}</Link>
+      <Link to="/finance/transactions">{t('transactions')}</Link>
+      <Link to="/finance/accounts">{t('accounts')}</Link>
+      <Link to="/finance/categories">{t('categories')}</Link>
+      <Link to="/finance/budgets">{t('budgets')}</Link>
     </nav>
     <Routes>
       <Route index element={<FinanceReport />} />

@@ -12,7 +12,7 @@ are in `demo_records`, created lazily by the Worker.
 | 2 Financial management | Implemented and tested locally |
 | 3 Inventory | Implemented and tested locally |
 | 4 Approvals | Implemented and tested locally |
-| 5 Service desk | Pending |
+| 5 Service desk | Implemented and tested locally |
 | 6 API management | Pending |
 | 7 QA and release | Pending |
 

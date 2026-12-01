@@ -11,3 +11,5 @@
   reorder alerts and inventory reporting.
 - Added request queues, configurable approval matrices, versioned workflows,
   delegated approvals, history and SLA reporting.
+- Added service desk ticket lifecycle, assignment, Kanban, root cause
+  and resolution history, internal notes, knowledge base and SLA metrics.

@@ -9,7 +9,7 @@
 | Financial management | Implemented and tested locally |
 | Inventory management | Implemented and tested locally |
 | Approvals | Implemented and tested locally |
-| Service desk | Pending |
+| Service desk | Implemented and tested locally |
 | API management and OpenAPI | Pending |
 | Final QA, accessibility, social preview and deployment | Pending |
 
