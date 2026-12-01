@@ -20,3 +20,15 @@ All paths are relative to `/api/v1`. Successful responses contain `data` and
 Authenticated write requests require the same origin and `X-CSRF-Token`.
 Updates require the current record version in JSON. Deletes require it
 as the `version` query parameter.
+
+## Financial management
+
+| Methods | Paths |
+| --- | --- |
+| GET | `/finance/report`, `/finance/transactions`, `/finance/transactions/{id}` |
+| POST, PUT, DELETE | Transaction collection or record paths |
+| POST | `/finance/transactions/{id}/{submit,approve,post,reverse}` |
+| GET, POST | `/finance/transactions/{id}/payments` |
+| POST, PUT, DELETE | `/finance/budgets` and record paths |
+| GET, POST | `/finance/csv` |
+| GET, POST, PUT, DELETE | `/finance/accounts`, `/finance/categories` and record paths |

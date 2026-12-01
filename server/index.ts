@@ -2,6 +2,7 @@ import { Hono } from 'hono'
 import { z } from 'zod'
 import { drizzle } from 'drizzle-orm/d1'
 import { workspaces } from './schema'
+import { finance } from './finance'
 import legacy from '../worker.js'
 import { audit, authenticate, createSession, error, input, ok, permit, roles, sameOrigin, seed } from './session'
 import type { Env } from './session'
@@ -37,7 +38,7 @@ workspace.put('/session/role', async c => {
 })
 workspace.post('/session/reset', permit('admin'), async c => {
   const { id } = c.get('session')
-  const tables = ['v4_members','v4_departments','v4_master_data','v4_notifications','v4_audit']
+  const tables = ['v4_finance_payments','v4_finance_transactions','v4_finance_budgets','v4_finance_accounts','v4_finance_categories','v4_members','v4_departments','v4_master_data','v4_notifications','v4_audit']
   await c.env.DB.batch([
     ...tables.map(table => c.env.DB.prepare(`DELETE FROM ${table} WHERE workspace_id=?`).bind(id)),
     ...seed(c, id),
@@ -68,6 +69,8 @@ const groups = [
   { route: 'departments', table: 'v4_departments' },
   { route: 'members', table: 'v4_members' },
   { route: 'master-data', table: 'v4_master_data' },
+  { route: 'finance/accounts', table: 'v4_finance_accounts' },
+  { route: 'finance/categories', table: 'v4_finance_categories' },
 ]
 for (const { route, table } of groups) {
   const path = '/' + route
@@ -141,6 +144,7 @@ async function mutate(c: Parameters<typeof ok>[0], statement: D1PreparedStatemen
     throw e
   }
 }
+workspace.route('/', finance)
 api.route('/', workspace)
 
 export default {

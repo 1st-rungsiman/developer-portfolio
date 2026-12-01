@@ -61,6 +61,12 @@ export function seed(c: ApiContext, id: string) {
       (?,'admin','Demo Admin','technology','admin'),(?,'manager','Demo Manager','operations','manager'),
       (?,'staff','Demo Staff','operations','staff'),(?,'viewer','Demo Viewer','technology','viewer')`, id, id, id, id),
     write(c, 'INSERT INTO v4_master_data(workspace_id,id,name) VALUES(?,?,?)', id, 'office', 'Office supplies'),
+    write(c, "INSERT INTO v4_finance_accounts(workspace_id,id,name) VALUES(?,'cash','Cash'),(?,'bank','Bank')", id,id),
+    write(c, "INSERT INTO v4_finance_categories(workspace_id,id,name) VALUES(?,'sales','Sales'),(?,'supplies','Supplies')", id,id),
+    write(c, `INSERT INTO v4_finance_transactions
+      (workspace_id,id,memo,amount_minor,source_id,destination_id,category_id,department_id,accounting_date,state,posted_at)
+      VALUES (?,'sample-income','Sample income',2500000,NULL,'bank','sales','operations',date('now'),'posted',unixepoch()),
+             (?,'sample-expense','Sample expense',300000,'bank',NULL,'supplies','operations',date('now'),'posted',unixepoch())`, id,id),
     write(c, 'INSERT INTO v4_notifications(workspace_id,id,message_key) VALUES(?,?,?)', id, 'welcome', 'welcome'),
   ]
 }

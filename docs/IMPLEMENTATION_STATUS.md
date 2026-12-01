@@ -9,7 +9,7 @@ are in `demo_records`, created lazily by the Worker.
 | Phase | Status |
 | --- | --- |
 | 1 Foundation | Implemented and tested locally |
-| 2 Financial management | Pending |
+| 2 Financial management | Implemented and tested locally |
 | 3 Inventory | Pending |
 | 4 Approvals | Pending |
 | 5 Service desk | Pending |

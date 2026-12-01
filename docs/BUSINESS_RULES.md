@@ -9,3 +9,14 @@ Department and master data names are unique within a workspace. Members can
 reference a department in that same workspace. Department deletion fails
 while a member still references it. Directory mutations require the current
 record version and are recorded in the audit trail.
+
+## Finance
+
+Store Thai baht amounts as integer satang. Drafts may be edited or deleted.
+Staff can submit. Manager and Admin approve, post, reverse, and record
+payment allocations. Posting changes the journal state atomically. A posted
+transfer is a single journal entry with distinct source and destination
+accounts. Reversal posts a linked entry with inverse account effects.
+Payment records reconcile an existing posted entry and do not add another
+ledger entry. Their sum cannot exceed the journal amount. Budget reports
+compare posted spending against the configured monthly limit.

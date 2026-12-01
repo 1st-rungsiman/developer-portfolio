@@ -15,3 +15,14 @@ Phase 1 was tested with local Cloudflare Workerd and its D1 database.
 
 The browser run used a local Chromium binary because the Playwright CDN
 download was rejected by the execution environment.
+
+## Phase 2
+
+Local finance integration verified integer validation, workspace-scoped
+account references, approval and posting order, concurrency conflicts,
+posted-entry immutability, payment allocation, reversal, demo reset, and
+CSV rollback. Browser automation created a draft using the Staff role.
+
+- Vitest: 5 passed.
+- Playwright: 5 passed.
+- Local D1: `0002_finance.sql` and `0003_finance_payments.sql` applied.
