@@ -1,0 +1,16 @@
+{
+  "name": "developer-portfolio",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-02",
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "developer-portfolio-db",
+      "database_id": "b9ea5baa-7662-4f91-9542-edf4b97b85e9"
+    }
+  ]
+}
