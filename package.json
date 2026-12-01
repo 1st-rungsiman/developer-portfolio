@@ -1,0 +1,67 @@
+{
+  "name": "developer-portfolio",
+  "version": "4.0.0",
+  "description": "",
+  "scripts": {
+    "build": "vite build",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint app server",
+    "db:local": "wrangler d1 migrations apply DB --local",
+    "dev": "wrangler dev --local",
+    "deploy:check": "wrangler deploy --dry-run",
+    "test": "vitest run",
+    "test:e2e": "playwright test",
+    "test:smoke": "node scripts/smoke.mjs",
+    "test:integration": "playwright test --grep @api"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/1st-rungsiman/developer-portfolio.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/1st-rungsiman/developer-portfolio/issues"
+  },
+  "homepage": "https://github.com/1st-rungsiman/developer-portfolio#readme",
+  "dependencies": {
+    "@hookform/resolvers": "7.0.10",
+    "@radix-ui/react-slot": "1.5.0",
+    "@tanstack/react-query": "5.108.4",
+    "@tanstack/react-table": "8.21.3",
+    "class-variance-authority": "0.7.1",
+    "clsx": "2.1.1",
+    "drizzle-orm": "0.45.4",
+    "hono": "4.13.23",
+    "i18next": "27.2.10",
+    "lucide-react": "1.85.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "react-hook-form": "7.92.0",
+    "react-i18next": "18.0.3",
+    "react-router-dom": "7.18.7",
+    "recharts": "3.11.3",
+    "tailwind-merge": "3.7.2",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@cloudflare/workers-types": "5.20261129.1",
+    "@eslint/js": "10.0.1",
+    "@playwright/test": "1.65.1",
+    "@tailwindcss/vite": "4.3.5",
+    "@types/node": "26.6.11",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "eslint": "10.16.0",
+    "tailwindcss": "4.3.5",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.74.0",
+    "vite": "8.4.0",
+    "vitest": "5.1.2",
+    "wrangler": "4.170.0"
+  },
+  "private": true
+}

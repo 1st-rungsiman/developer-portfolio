@@ -1,16 +1,23 @@
-name: Portfolio tests
+name: Portfolio quality gates
 on: [push, pull_request, workflow_dispatch]
 permissions:
   contents: read
 jobs:
-  browser:
+  quality:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: '22'
-      - run: npm install --no-save @playwright/test@1.51.1
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run lint
+      - run: npm test
+      - run: npm run test:integration
+      - run: npm run build
       - run: npx playwright install --with-deps chromium
-      - run: npx playwright test tests/portfolio.spec.js
+      - run: npm run test:e2e -- --grep-invert @api
+      - run: npm run deploy:check
