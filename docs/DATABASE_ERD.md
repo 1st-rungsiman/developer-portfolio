@@ -33,3 +33,24 @@ erDiagram
     V4_INVENTORY_WAREHOUSES o|--o{ V4_INVENTORY_MOVEMENTS : source
     V4_INVENTORY_WAREHOUSES o|--o{ V4_INVENTORY_MOVEMENTS : destination
 ```
+
+```mermaid
+erDiagram
+    V4_APPROVAL_TYPES ||--o{ V4_APPROVAL_RULES : versions
+    V4_APPROVAL_TYPES ||--o{ V4_APPROVAL_REQUESTS : classifies
+    V4_APPROVAL_REQUESTS ||--o{ V4_APPROVAL_TASKS : assigns
+    V4_APPROVAL_REQUESTS ||--o{ V4_APPROVAL_EVENTS : records
+    V4_WORKSPACES ||--o{ V4_APPROVAL_DELEGATIONS : authorizes
+```
+
+```mermaid
+stateDiagram-v2
+    Draft --> Submitted: submit
+    Submitted --> Returned: return
+    Returned --> Submitted: resubmit
+    Submitted --> Approved: all stages complete
+    Submitted --> Rejected: reject
+    Draft --> Cancelled: cancel
+    Submitted --> Cancelled: cancel
+    Returned --> Cancelled: cancel
+```

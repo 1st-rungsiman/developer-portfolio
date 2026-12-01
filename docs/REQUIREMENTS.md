@@ -8,7 +8,7 @@
 | Bulk actions and CSV | Pending |
 | Financial management | Implemented and tested locally |
 | Inventory management | Implemented and tested locally |
-| Approvals | Pending |
+| Approvals | Implemented and tested locally |
 | Service desk | Pending |
 | API management and OpenAPI | Pending |
 | Final QA, accessibility, social preview and deployment | Pending |

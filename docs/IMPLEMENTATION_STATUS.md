@@ -11,7 +11,7 @@ are in `demo_records`, created lazily by the Worker.
 | 1 Foundation | Implemented and tested locally |
 | 2 Financial management | Implemented and tested locally |
 | 3 Inventory | Implemented and tested locally |
-| 4 Approvals | Pending |
+| 4 Approvals | Implemented and tested locally |
 | 5 Service desk | Pending |
 | 6 API management | Pending |
 | 7 QA and release | Pending |

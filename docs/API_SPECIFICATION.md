@@ -40,3 +40,13 @@ and warehouses have their own directory routes. `POST /inventory/movements`
 records a receipt, issue, transfer, adjustment or count. `GET /inventory/stock/{id}`
 returns warehouse balances and history. `GET /inventory/report` summarizes
 stock and reorder point by SKU.
+
+## Approval workflow
+
+`/approvals/requests` supports lists, drafts and versioned updates. Query
+`view=mine` for the current requester's work or `view=inbox` for active
+assigned approval tasks. Detail includes workflow version, tasks and events.
+Action paths are `submit`, `approve`, `reject`, `return` and `cancel`.
+A returned request can be submitted again. Manage request types via
+`/approvals/types`, delegations via `/approvals/delegations`, and SLA
+reporting via `/approvals/report`.

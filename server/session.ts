@@ -76,6 +76,12 @@ export function seed(c: ApiContext, id: string) {
     write(c, `INSERT INTO v4_inventory_movements(workspace_id,id,product_id,kind,to_id,quantity,reason)
       VALUES (?,?,'keyboard','receipt','central',12,'Opening stock'),(?,?,'mouse','receipt','central',3,'Opening stock')`,
       id,crypto.randomUUID(),id,crypto.randomUUID()),
+    write(c, "INSERT INTO v4_approval_types(workspace_id,id,name) VALUES(?,'purchase','Purchase request')", id),
+    write(c, `INSERT INTO v4_approval_rules(workspace_id,type_id,workflow_version,minimum_minor,position,role,sla_hours)
+      VALUES (?,'purchase',1,0,1,'manager',24),(?,'purchase',1,100000,1,'manager',24),
+             (?,'purchase',1,100000,2,'admin',24)`, id,id,id),
+    write(c, `INSERT INTO v4_approval_requests(workspace_id,id,type_id,title,description,amount_minor,requester)
+      VALUES (?,'sample-purchase','purchase','Office supplies','Purchase supplies for the operations team',125000,'staff')`, id),
     write(c, 'INSERT INTO v4_notifications(workspace_id,id,message_key) VALUES(?,?,?)', id, 'welcome', 'welcome'),
   ]
 }

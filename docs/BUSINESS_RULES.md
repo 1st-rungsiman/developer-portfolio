@@ -28,3 +28,13 @@ represents both sides of a stock transfer. A database trigger rejects
 movements that would make source inventory negative. Count reconciliation
 uses the latest movement sequence at the selected warehouse. Adjustments
 and counts require Manager or Admin. Stock cards retain movement history.
+
+## Approvals
+
+Submission uses the highest matching minimum amount in the active workflow
+version. Rules for the requester's own role are excluded. Each stage can
+contain parallel tasks. The next stage activates once the current tasks
+finish. A request owner cannot approve their own request. One acting role can
+decide at most once per submission, including delegated decisions. Returning
+a request allows edits and resubmission, which takes a new snapshot. SLA time
+starts as each task activates.

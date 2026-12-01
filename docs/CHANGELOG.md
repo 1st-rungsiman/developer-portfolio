@@ -9,3 +9,5 @@
   records, transaction workflow, transfers, reversals and CSV exchange.
 - Added inventory masters, stock movement journal, stock count, stock cards,
   reorder alerts and inventory reporting.
+- Added request queues, configurable approval matrices, versioned workflows,
+  delegated approvals, history and SLA reporting.

@@ -33,3 +33,11 @@ CSV rollback. Browser automation created a draft using the Staff role.
 - Playwright: 7 passed, including duplicate SKU, atomic competing transfers,
   stale stock count rejection, reset, and a browser receipt.
 - Local D1: `0004_inventory.sql` applied.
+
+## Phase 4
+
+- Vitest: 5 passed.
+- Playwright: 9 passed, including sequential and parallel steps,
+  version snapshots, self and duplicate approval rejection, delegation,
+  return and resubmit, cancellation and a browser submission.
+- Local D1: `0005_approvals.sql` applied.

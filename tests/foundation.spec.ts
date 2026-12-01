@@ -45,7 +45,7 @@ test('public portfolio and responsive suite', async ({ page }) => {
   await expect(page.getByRole('heading', { name: 'ภาพรวม' })).toBeVisible()
   await page.getByRole('button', { name: 'TH / EN' }).click()
   await expect(page.getByRole('heading', { name: 'Overview' })).toBeVisible()
-  await page.getByRole('link', { name: /Departments/ }).click()
+  await page.getByRole('link', { name: 'Departments', exact: true }).click()
   await expect(page.getByRole('heading', { name: 'Departments' })).toBeVisible()
   await expect(page.getByText('Operations')).toBeVisible()
   await page.setViewportSize({ width: 390, height: 844 })
