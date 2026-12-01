@@ -13,7 +13,7 @@ are in `demo_records`, created lazily by the Worker.
 | 3 Inventory | Implemented and tested locally |
 | 4 Approvals | Implemented and tested locally |
 | 5 Service desk | Implemented and tested locally |
-| 6 API management | Pending |
+| 6 API management | Implemented and tested locally |
 | 7 QA and release | Pending |
 
 V4 uses additive migrations and separate tables. Release requires a passing

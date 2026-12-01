@@ -49,3 +49,11 @@ CSV rollback. Browser automation created a draft using the Staff role.
   cause and resolution, reopen history, internal-note access, ticket creation,
   and Kanban navigation.
 - Local D1: `0006_service_desk.sql` applied in fresh test databases.
+
+## Phase 6
+
+- Vitest: 6 passed.
+- Playwright: 13 passed, including internal dispatch, rejection of an
+  unapproved target or payload, correlated retry, duplicate retry rejection,
+  reporting, OpenAPI availability, and a browser playground run.
+- Local D1: `0007_integrations.sql` applied.

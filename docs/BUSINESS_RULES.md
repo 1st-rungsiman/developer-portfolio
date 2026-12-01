@@ -47,3 +47,11 @@ root cause and resolution text. Service requests require resolution text.
 Resolution history survives reopening. Internal notes are visible to
 managers and the assigned team member role. Ticket and article deletion
 uses soft deletion.
+
+## API management
+
+Aliases select a fixed internal handler. The inventory handler counts the
+workspace's products. The webhook simulator accepts predefined events and
+scenarios. A temporary failure produces 503, then accepts an eligible retry.
+Each failed attempt can produce only one child attempt. Retries keep the
+correlation ID and revalidate the stored normalized payload.

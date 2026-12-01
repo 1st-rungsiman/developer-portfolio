@@ -13,3 +13,5 @@
   delegated approvals, history and SLA reporting.
 - Added service desk ticket lifecycle, assignment, Kanban, root cause
   and resolution history, internal notes, knowledge base and SLA metrics.
+- Added registered internal API endpoints, request playground, webhook
+  simulation, correlated logs and retries, reporting and OpenAPI.

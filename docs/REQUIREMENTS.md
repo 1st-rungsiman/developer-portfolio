@@ -10,7 +10,7 @@
 | Inventory management | Implemented and tested locally |
 | Approvals | Implemented and tested locally |
 | Service desk | Implemented and tested locally |
-| API management and OpenAPI | Pending |
+| API management and OpenAPI | Implemented and tested locally |
 | Final QA, accessibility, social preview and deployment | Pending |
 
 See [implementation status](IMPLEMENTATION_STATUS.md) and

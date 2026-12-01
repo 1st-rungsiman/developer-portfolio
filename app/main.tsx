@@ -12,6 +12,7 @@ import { api } from './api'
 import type { Role, Session } from './api'
 import { Button } from './ui'
 import { Finance } from './finance'
+import { Integrations } from './integrations'
 import { Desk } from './desk'
 import { Approvals } from './approvals'
 import { Inventory } from './inventory'
@@ -70,7 +71,7 @@ function App() {
     <div className="flex min-h-[85vh] flex-col md:flex-row">
       <aside className={(nav ? 'block' : 'hidden') + ' w-full border-b border-slate-200 bg-white p-4 md:w-56 md:shrink-0 md:border-r'}>
         <nav aria-label={t('navigation')} className="flex flex-col gap-1">
-          {['dashboard','finance','inventory','approvals','desk',...groups,'notifications',...(session.role === 'admin' || session.role === 'manager' ? ['audit'] : [])].map(item =>
+          {['dashboard','finance','inventory','approvals','desk','integrations',...groups,'notifications',...(session.role === 'admin' || session.role === 'manager' ? ['audit'] : [])].map(item =>
             <NavLink key={item} end={item === 'dashboard'} to={item === 'dashboard' ? '/' : '/' + item}
               className={({ isActive }) => 'rounded-md px-3 py-2 text-sm ' + (isActive ? 'bg-slate-100 font-semibold' : '')}>{t(item)}</NavLink>)}
           <a className="px-3 py-2 text-sm" href="/">{t('portfolio')} ↗</a>
@@ -101,6 +102,7 @@ function App() {
           }} />} />
           <Route path="approvals/*" element={<Approvals session={session} />} />
           <Route path="desk/*" element={<Desk session={session} />} />
+          <Route path="integrations/*" element={<Integrations session={session} />} />
           <Route path="notifications" element={<Notifications session={session} />} />
           <Route path="audit" element={session.role === 'admin' || session.role === 'manager' ? <Audit /> : <Navigate to="/" replace />} />
           <Route path="*" element={<p>{t('not_found')}</p>} />

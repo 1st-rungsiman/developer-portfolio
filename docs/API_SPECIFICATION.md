@@ -58,3 +58,15 @@ Ticket actions are `start`, `resolve`, `close`, and `reopen`.
 Assignments and comments have separate endpoints. `/desk/articles`
 supports searchable knowledge base CRUD. `/desk/policies` exposes the
 per-priority resolution time targets, and `/desk/report` summarizes outcomes.
+
+## API management
+
+The machine-readable OpenAPI 3.1 document is served at
+`GET /api/v1/openapi.json`. Endpoint aliases are managed at
+`/integrations/endpoints`. `/integrations/targets` exposes the
+fixed internal dispatch registry. Submit an alias ID and the documented
+JSON object to `/integrations/playground`. The outer response records the
+execution and includes the actual status returned by the demo target.
+`/integrations/runs` lists executions and provides detailed JSON,
+correlation and retry history. `/integrations/report` aggregates execution
+metrics.

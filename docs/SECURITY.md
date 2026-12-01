@@ -13,3 +13,8 @@ errors.
 The legacy API is still available for the existing portfolio demos. Its
 workspace cookie and retention model predate V4. Production review must cover
 both APIs before release.
+
+API Management dispatches through a fixed registry of in-process handlers.
+It accepts no user URL, hostname, custom header, or credential. Run records
+store only validated JSON and generated response values. Retries use the same
+workspace-scoped registry, and audit logs omit raw input, cookies and headers.

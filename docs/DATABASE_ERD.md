@@ -64,3 +64,10 @@ erDiagram
     V4_DESK_TICKETS ||--o{ V4_DESK_HISTORY : records
     V4_WORKSPACES ||--o{ V4_DESK_ARTICLES : owns
 ```
+
+```mermaid
+erDiagram
+    V4_WORKSPACES ||--o{ V4_INTEGRATION_ENDPOINTS : configures
+    V4_INTEGRATION_ENDPOINTS ||--o{ V4_INTEGRATION_RUNS : records
+    V4_INTEGRATION_RUNS o|--o| V4_INTEGRATION_RUNS : retries
+```

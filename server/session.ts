@@ -88,6 +88,8 @@ export function seed(c: ApiContext, id: string) {
       VALUES (?,'sample-incident','Branch printer offline','The operations team cannot print order receipts','incident',3,3,'staff',unixepoch()+14400),
              (?,'sample-bug','Invoice total display','The dashboard rounds the displayed total incorrectly','bug',2,2,'staff',unixepoch()+86400)`, id,id),
     write(c, "INSERT INTO v4_desk_articles(workspace_id,id,title,body) VALUES(?,'printer','Check branch printer connectivity','Verify the power indicator, network cable and print queue. Record the results on the incident ticket.')", id),
+    write(c, `INSERT INTO v4_integration_endpoints(workspace_id,id,name,target)
+      VALUES (?,'health','Demo status','health'),(?,'inventory','Inventory summary','inventory'),(?,'webhook','Webhook simulator','webhook')`,id,id,id),
     write(c, 'INSERT INTO v4_notifications(workspace_id,id,message_key) VALUES(?,?,?)', id, 'welcome', 'welcome'),
   ]
 }
