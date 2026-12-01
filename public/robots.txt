@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://developer-portfolio.rungsiman-work.workers.dev/sitemap.xml
